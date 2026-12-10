@@ -1,0 +1,46 @@
+{
+  "validation": [
+    "2025-06-01",
+    "2025-06-16"
+  ],
+  "test": [
+    "2025-06-17",
+    "2025-06-30"
+  ],
+  "training_through_validation": "2025-05-31",
+  "training_through_test": "2025-06-16",
+  "selected_model": "single_squared_error",
+  "selected_baseline": "baseline_median",
+  "manhattan_max_diff": 0.0,
+  "grid_points": [
+    {
+      "site": "Manhattan",
+      "latitude": 40.808434,
+      "longitude": -74.0199
+    },
+    {
+      "site": "Bronx",
+      "latitude": 40.878735,
+      "longitude": -73.86914
+    },
+    {
+      "site": "Brooklyn",
+      "latitude": 40.667835,
+      "longitude": -73.93768
+    },
+    {
+      "site": "Queens",
+      "latitude": 40.738136,
+      "longitude": -73.78723
+    },
+    {
+      "site": "Staten Island",
+      "latitude": 40.597538,
+      "longitude": -74.08771
+    }
+  ],
+  "fallback_boroughs": [
+    "EWR"
+  ],
+  "seconds": 20.1
+}

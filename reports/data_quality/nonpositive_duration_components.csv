@@ -1,0 +1,13 @@
+service,source_month,equal_timestamps,backwards_timestamps
+green,2025-01-01,48,0
+green,2025-02-01,47,210
+green,2025-03-01,63,308
+green,2025-04-01,44,307
+green,2025-05-01,76,256
+green,2025-06-01,54,260
+yellow,2025-01-01,1927,124
+yellow,2025-02-01,5071,93
+yellow,2025-03-01,22199,81
+yellow,2025-04-01,34606,163
+yellow,2025-05-01,64171,101
+yellow,2025-06-01,68352,231

@@ -1,0 +1,63 @@
+version: 2
+models:
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [not_null, unique]
+  - name: dim_hour
+    columns:
+      - name: hour_key
+        data_tests: [not_null, unique]
+  - name: dim_zone
+    columns:
+      - name: zone_id
+        data_tests: [not_null, unique]
+  - name: dim_service
+    columns:
+      - name: service_id
+        data_tests: [not_null, unique]
+  - name: fact_trip
+    columns:
+      - name: trip_id
+        data_tests: [not_null, unique]
+      - name: pickup_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_date')", field: date_key}
+      - name: pickup_hour_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_hour')", field: hour_key}
+      - name: pickup_zone_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_zone')", field: zone_id}
+      - name: dropoff_zone_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_zone')", field: zone_id}
+      - name: service_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['yellow', 'green']}
+          - relationships:
+              arguments: {to: "ref('dim_service')", field: service_id}
+  - name: fact_weather_hour
+    columns:
+      - name: weather_hour_utc
+        data_tests: [not_null, unique]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_date')", field: date_key}
+      - name: hour_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_hour')", field: hour_key}

@@ -1,0 +1,10 @@
+service,vendor_id,payment_type,negative_fare_rows
+yellow,2,0,917352
+yellow,2,4,256965
+yellow,2,2,96344
+yellow,2,3,52036
+green,2,3,649
+yellow,2,1,351
+green,2,4,276
+green,2,2,5
+green,2,<missing>,1

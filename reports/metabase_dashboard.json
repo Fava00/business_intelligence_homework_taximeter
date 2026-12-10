@@ -1,0 +1,2020 @@
+{
+  "format_version": 1,
+  "metabase_version": "0.64.1",
+  "name": "Taximeter – kereslet és időjárás",
+  "description": "Fejlesztői minta is lehet: a betöltött adatok terjedelmét ellenőrizd a raw.ingestion_runs táblában.",
+  "parameters": [
+    {
+      "id": "start_date",
+      "name": "Kezdő nap",
+      "slug": "start_date",
+      "type": "date/single"
+    },
+    {
+      "id": "end_date",
+      "name": "Utolsó nap",
+      "slug": "end_date",
+      "type": "date/single"
+    },
+    {
+      "id": "borough",
+      "name": "Kerület",
+      "slug": "borough",
+      "type": "string/="
+    },
+    {
+      "id": "zone",
+      "name": "Zóna azonosító",
+      "slug": "zone",
+      "type": "string/="
+    },
+    {
+      "id": "service",
+      "name": "Szolgáltatás",
+      "slug": "service",
+      "type": "string/="
+    },
+    {
+      "id": "test_start_date",
+      "name": "Teszt kezdő nap",
+      "slug": "test_start_date",
+      "type": "date/single"
+    },
+    {
+      "id": "test_end_date",
+      "name": "Teszt utolsó nap",
+      "slug": "test_end_date",
+      "type": "date/single"
+    }
+  ],
+  "cards": [
+    {
+      "row": 0,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 3,
+      "parameter_mappings": [],
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "text"
+        },
+        "text": "**Adatlefedettség:** az eredmények a betöltött adatokra vonatkoznak; az időszak a raw.ingestion_runs táblában ellenőrizhető. Az ismeretlen és NYC-n kívüli zónák nem jelennek meg a térképen. Az előrejelzés történeti demonstráció; a becsült kereslet nem a szükséges járművek száma."
+      },
+      "original_card_id": null
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "size_x": 8,
+      "size_y": 4,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 40,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 40,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 40,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 40,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 40,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 40,
+      "card": {
+        "name": "Fuvarszám",
+        "description": null,
+        "display": "scalar",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "id": "f71a95b9-dee0-4b25-8432-63fdaf47ef81",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "4122932e-6a67-4700-bec5-24899669d179",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "15540c6c-a88f-4fa7-bb95-9ddfa3455315",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "06d9824e-5ea7-49fc-bc30-2a276c256e79",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "a95ec2c8-fd11-42be-b277-98787240048a",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "native": "select coalesce(sum(m.trip_count), 0) as fuvarszam\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {}
+      }
+    },
+    {
+      "row": 3,
+      "col": 8,
+      "size_x": 8,
+      "size_y": 4,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 41,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 41,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 41,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 41,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 41,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 41,
+      "card": {
+        "name": "Átlagos viteldíj (USD)",
+        "description": null,
+        "display": "scalar",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "id": "860dd5ea-413a-45eb-99e3-c9f33d8f529e",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "a09bde84-e9cb-4e16-a222-0a1f6e669efc",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "c104a169-6d25-446e-aa94-45e2710dcc4f",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "de4c910c-4439-44cd-ad6b-db68fab20666",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "8c67f6bc-aaa2-45f5-ab25-6e0f8b9ab2a0",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "native": "select round(sum(m.avg_fare_amount * m.trip_count) / nullif(sum(m.trip_count), 0), 2) as atlag_viteldij_usd\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {}
+      }
+    },
+    {
+      "row": 3,
+      "col": 16,
+      "size_x": 8,
+      "size_y": 4,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 42,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 42,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 42,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 42,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 42,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 42,
+      "card": {
+        "name": "Átlagos időtartam (perc)",
+        "description": null,
+        "display": "scalar",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "id": "100bcd0d-42de-4b27-8911-2043b33d051d",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "c5dd0154-7430-4e1b-8842-0d3d71cc17b4",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "ae645851-a9fb-4a60-b1df-4e81b52f477f",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "fb0773ca-c691-46f6-a5a2-22ecf37ec235",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "cb0ebc98-8623-4a23-9f00-1198f436c7b7",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "native": "select round(sum(m.avg_duration_minutes * m.trip_count) / nullif(sum(m.trip_count), 0), 1) as atlag_idotartam_perc\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {}
+      }
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 7,
+      "parameter_mappings": [
+        {
+          "parameter_id": "borough",
+          "card_id": 56,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 56,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 56,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {
+        "column_settings": {
+          "[\"name\",\"honap\"]": {
+            "column_title": "Hónap kezdete",
+            "click_behavior": {
+              "type": "crossfilter",
+              "parameterMapping": {
+                "start_date": {
+                  "id": "start_date",
+                  "source": {
+                    "id": "honap",
+                    "name": "honap",
+                    "type": "column"
+                  },
+                  "target": {
+                    "id": "start_date",
+                    "type": "parameter"
+                  }
+                },
+                "end_date": {
+                  "id": "end_date",
+                  "source": {
+                    "id": "honap_vege",
+                    "name": "honap_vege",
+                    "type": "column"
+                  },
+                  "target": {
+                    "id": "end_date",
+                    "type": "parameter"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "original_card_id": 56,
+      "card": {
+        "name": "Havi kereslet – kattints a hónapra",
+        "description": "A hónap első napjára kattintva a dashboard az egész hónapra szűkül. A napi ábrán egy nap választásával elérhető annak órás bontása.",
+        "display": "table",
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "type": "text",
+                  "id": "04259f2e-ddcc-495c-806b-815b24fc1aa7",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "required": false
+                },
+                {
+                  "type": "text",
+                  "id": "0406612a-8d34-44ff-a4a1-a8dd4a641eac",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "required": false
+                },
+                {
+                  "type": "text",
+                  "id": "fed922e1-fd27-4870-87bd-82cc60336ee0",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "required": false
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "select date_trunc('month', m.pickup_date_key::timestamp)::date as honap,\n       (date_trunc('month', m.pickup_date_key::timestamp) + interval '1 month - 1 day')::date as honap_vege,\n       sum(m.trip_count) as fuvarszam\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\ngroup by 1, 2 order by 1\n"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "visualization_settings": {
+          "table.columns": [
+            {
+              "name": "honap",
+              "enabled": true
+            },
+            {
+              "name": "fuvarszam",
+              "enabled": true
+            },
+            {
+              "name": "honap_vege",
+              "enabled": false
+            }
+          ],
+          "column_settings": {
+            "[\"name\",\"honap\"]": {
+              "column_title": "Hónap kezdete"
+            },
+            "[\"name\",\"fuvarszam\"]": {
+              "column_title": "Fuvarszám"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row": 14,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 7,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 43,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 43,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 43,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 43,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 43,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {
+        "click_behavior": {
+          "type": "crossfilter",
+          "parameterMapping": {
+            "start_date": {
+              "id": "start_date",
+              "source": {
+                "id": "nap",
+                "name": "nap",
+                "type": "column"
+              },
+              "target": {
+                "id": "start_date",
+                "type": "parameter"
+              }
+            },
+            "end_date": {
+              "id": "end_date",
+              "source": {
+                "id": "nap",
+                "name": "nap",
+                "type": "column"
+              },
+              "target": {
+                "id": "end_date",
+                "type": "parameter"
+              }
+            }
+          }
+        }
+      },
+      "original_card_id": 43,
+      "card": {
+        "name": "Napi kereslet szolgáltatásonként",
+        "description": null,
+        "display": "line",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "id": "a79d7152-a984-4fb8-9d05-d32576a9b637",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "f0087b1b-5f0f-489b-ac37-81f724aad9dc",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "c538894d-2cf7-4599-8bf4-4b47fe30add7",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "d1c97df9-9751-4772-9646-516678aad5bf",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "ffecc1e1-7b8e-4a10-b01b-fc5a1e6dd00c",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "native": "select m.pickup_date_key as nap, m.service_id as szolgaltatas, sum(m.trip_count) as fuvarszam\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\ngroup by 1, 2 order by 1, 2\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "nap",
+            "szolgaltatas"
+          ],
+          "graph.metrics": [
+            "fuvarszam"
+          ]
+        }
+      }
+    },
+    {
+      "row": 14,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 7,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 44,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 44,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 44,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 44,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 44,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 44,
+      "card": {
+        "name": "Kereslet óránként és szolgáltatásonként",
+        "description": null,
+        "display": "bar",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "id": "be51e29a-4897-4edb-a8b7-84c37abb1559",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "6b8f775f-1814-4148-968c-2821a1bf4e65",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "4f4f703e-1c53-4256-8f1a-7abd701115ac",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "6084e9bd-31ae-4bb0-9e0e-2704e206b7a4",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "f5796309-8928-4379-a09b-540e1e348582",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "native": "select m.pickup_hour_key as ora, m.service_id as szolgaltatas, sum(m.trip_count) as fuvarszam\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\ngroup by 1, 2 order by 1, 2\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "ora",
+            "szolgaltatas"
+          ],
+          "graph.metrics": [
+            "fuvarszam"
+          ]
+        }
+      }
+    },
+    {
+      "row": 21,
+      "col": 0,
+      "size_x": 14,
+      "size_y": 10,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 45,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 45,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 45,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {
+        "click_behavior": {
+          "type": "crossfilter",
+          "parameterMapping": {
+            "zone": {
+              "id": "zone",
+              "source": {
+                "id": "locationid",
+                "name": "locationid",
+                "type": "column"
+              },
+              "target": {
+                "id": "zone",
+                "type": "parameter"
+              }
+            },
+            "borough": {
+              "id": "borough",
+              "source": {
+                "id": "borough",
+                "name": "borough",
+                "type": "column"
+              },
+              "target": {
+                "id": "borough",
+                "type": "parameter"
+              }
+            }
+          }
+        }
+      },
+      "original_card_id": 45,
+      "card": {
+        "name": "Fuvarok felvételi zónánként",
+        "description": null,
+        "display": "map",
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "3a42ad28-8939-44bc-af11-5a9c8a099d06",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "9a774eb2-8e02-4d06-973d-d347e12d893a",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "7b81dc0b-bd88-45ee-a98b-faedbe390ce4",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "select m.pickup_zone_id::text as locationid, z.borough as borough, sum(m.trip_count) as fuvarszam\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and m.service_id = {{service}}]]\ngroup by 1, 2\n"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "visualization_settings": {
+          "map.type": "region",
+          "map.region": "taxi_zones",
+          "map.dimension": "locationid",
+          "map.metric": "fuvarszam"
+        }
+      }
+    },
+    {
+      "row": 21,
+      "col": 14,
+      "size_x": 10,
+      "size_y": 10,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 46,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 46,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 46,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 46,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 46,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {
+        "click_behavior": {
+          "type": "crossfilter",
+          "parameterMapping": {
+            "borough": {
+              "id": "borough",
+              "source": {
+                "id": "kerulet",
+                "name": "kerulet",
+                "type": "column"
+              },
+              "target": {
+                "id": "borough",
+                "type": "parameter"
+              }
+            }
+          }
+        }
+      },
+      "original_card_id": 46,
+      "card": {
+        "name": "Kereslet kerületenként",
+        "description": "A kerületi diagram az öt NYC-kerületet mutatja. Az ismeretlen, NYC-n kívüli és Newark repülőtéri felvételek a teljes fuvarszámban szerepelnek.",
+        "display": "bar",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "id": "640166be-8686-4579-be38-d8d44c36647e",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "02a72ecf-216f-4b55-a42b-18c515d21ea2",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "758c9c7d-eca7-4f14-81b4-3f528ac1b492",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "b44fdf8a-1773-4e1d-8d99-1a416a8664f6",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "ea198ecf-f741-4565-ada4-0af1cc6aa730",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "native": "select z.borough as kerulet, sum(m.trip_count) as fuvarszam\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere z.borough in ('Bronx', 'Brooklyn', 'Manhattan', 'Queens', 'Staten Island')\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\ngroup by 1 order by 2 desc\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "kerulet"
+          ],
+          "graph.metrics": [
+            "fuvarszam"
+          ]
+        }
+      }
+    },
+    {
+      "row": 31,
+      "col": 0,
+      "size_x": 10,
+      "size_y": 8,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 47,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 47,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 47,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 47,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 47,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 47,
+      "card": {
+        "name": "Csapadék és kereslet (aktív óránként)",
+        "description": null,
+        "display": "bar",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "id": "a256c4c7-9bf6-48cb-bb01-7faf2e72cbb2",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "439db7e0-4ea6-491c-aeb0-ef8c7e2e1251",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "2d8ccff4-09a9-4fc4-9573-f2575766f72a",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "f49c90f2-0c9b-472b-9af9-c1bf5ba0ff16",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "79d42b70-2e92-4826-b7f4-4e3122e80dee",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "native": "select case when m.precipitation_mm = 0 then 'Száraz'\n            when m.precipitation_mm > 0 then 'Csapadékos' else 'Nincs adat' end as idojaras,\n       round(sum(m.trip_count)::numeric / nullif(count(distinct m.pickup_hour_utc), 0), 1) as fuvar_aktiv_orankent\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\ngroup by 1 order by 1\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "idojaras"
+          ],
+          "graph.metrics": [
+            "fuvar_aktiv_orankent"
+          ]
+        }
+      }
+    },
+    {
+      "row": 31,
+      "col": 10,
+      "size_x": 14,
+      "size_y": 8,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 48,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 48,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 48,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 48,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 48,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 48,
+      "card": {
+        "name": "Legterheltebb zóna–óra párok",
+        "description": null,
+        "display": "table",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "id": "78d7cd1b-fdb7-472d-bead-d9a1336e0219",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "38df9fcc-a503-4497-9b85-546a46151f21",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "required": false
+                },
+                {
+                  "id": "32bbebcc-d066-4142-ab11-3f3bd97e13ef",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "631cbe76-925c-4ba5-a17b-ed814ec6adc6",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                  "id": "e845e2c8-4b34-4e4c-a73e-1e2fc73e0052",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "required": false
+                }
+              ],
+              "native": "select m.pickup_hour_local as helyi_ora, z.borough as kerulet, z.zone_name as zona,\n       m.service_id as szolgaltatas, m.trip_count as fuvarszam\nfrom mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\nwhere true\n[[and m.pickup_date_key >= {{start_date}}]]\n[[and m.pickup_date_key <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n[[and m.service_id = {{service}}]]\norder by m.trip_count desc, m.pickup_hour_local, z.zone_name limit 20\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {}
+      }
+    },
+    {
+      "row": 39,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 9,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 57,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 57,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 57,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 57,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 57,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 57,
+      "card": {
+        "name": "Időjárás és kereslet naponként, napszakonként",
+        "description": "New York-i helyi nap és napszak, a reprezentatív Manhattan időjárási pont szerint. Az átlag nevezője a szűrt adatokban legalább egy fuvarral rendelkező órák száma.",
+        "display": "table",
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "type": "date",
+                  "id": "0de24be6-14d6-4372-bad9-f6653297b91e",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "required": false
+                },
+                {
+                  "type": "date",
+                  "id": "cb60d3b6-eb28-4a2e-a4cd-319ff14d0643",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "required": false
+                },
+                {
+                  "type": "text",
+                  "id": "e73e0d77-9435-4df8-81c9-d1ae82c41b1a",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "required": false
+                },
+                {
+                  "type": "text",
+                  "id": "57fc3134-6fb1-46df-8f59-d5108b0fce0a",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "required": false
+                },
+                {
+                  "type": "text",
+                  "id": "6cc7992d-5c23-4831-9516-9e01315f4e23",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "required": false
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "with hourly as (\n  select m.pickup_date_key as nap, m.pickup_hour_key as ora, m.pickup_hour_utc,\n         case when m.precipitation_mm = 0 then 'Száraz'\n              when m.precipitation_mm > 0 then 'Csapadékos' else 'Nincs adat' end as idojaras,\n         sum(m.trip_count) as fuvarszam\n  from mart.demand_hourly m join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\n  where true\n  [[and m.pickup_date_key >= {{start_date}}]]\n  [[and m.pickup_date_key <= {{end_date}}]]\n  [[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n  [[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n  [[and m.service_id = {{service}}]]\n  group by 1, 2, 3, 4\n), dayparts as (\n  select nap, ora / 6 as napszak_sorrend, idojaras, fuvarszam from hourly\n)\nselect nap, (array['00–05 Éjszaka', '06–11 Reggel', '12–17 Délután', '18–23 Este'])[napszak_sorrend + 1] as napszak,\n       idojaras, count(*) as aktiv_orak,\n       sum(fuvarszam) as fuvarszam, round(avg(fuvarszam), 1) as atlag_fuvar_aktiv_orankent\nfrom dayparts group by nap, napszak_sorrend, idojaras\norder by nap desc, napszak_sorrend, idojaras\n"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "visualization_settings": {
+          "column_settings": {
+            "[\"name\",\"nap\"]": {
+              "column_title": "Nap"
+            },
+            "[\"name\",\"napszak\"]": {
+              "column_title": "Napszak"
+            },
+            "[\"name\",\"idojaras\"]": {
+              "column_title": "Csapadékbesorolás"
+            },
+            "[\"name\",\"aktiv_orak\"]": {
+              "column_title": "Aktív órák"
+            },
+            "[\"name\",\"fuvarszam\"]": {
+              "column_title": "Fuvarszám"
+            },
+            "[\"name\",\"atlag_fuvar_aktiv_orankent\"]": {
+              "column_title": "Fuvar / aktív óra"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row": 48,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 3,
+      "parameter_mappings": [],
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "text"
+        },
+        "text": "**Egy vagy öt időjárási hely**  \nUgyanazokat az aktív zóna–szolgáltatás–órákat soroljuk száraz vagy csapadékos csoportba. Az öt hely a kerületek reprezentatív rácspontja; EWR Manhattanhez tartozik, a 264–265 zónák kimaradnak. A különbség nem bizonyít okságot."
+      },
+      "original_card_id": null
+    },
+    {
+      "row": 51,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 7,
+      "parameter_mappings": [
+        {
+          "parameter_id": "start_date",
+          "card_id": 54,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "end_date",
+          "card_id": 54,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 54,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 54,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 54,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 54,
+      "card": {
+        "name": "Időjárási helyek összehasonlítása",
+        "description": "Azonos aktív zóna–szolgáltatás–órák besorolása Manhattan vagy a kerület időjárása szerint. Az átlag a csoportra jutó fuvar/aktív zóna–szolgáltatás–óra; nem oksági hatás.",
+        "display": "table",
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "type": "date",
+                  "id": "a256c4c7-9bf6-48cb-bb01-7faf2e72cbb2",
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "required": false
+                },
+                {
+                  "type": "date",
+                  "id": "439db7e0-4ea6-491c-aeb0-ef8c7e2e1251",
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "required": false
+                },
+                {
+                  "type": "text",
+                  "id": "2d8ccff4-09a9-4fc4-9573-f2575766f72a",
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "required": false
+                },
+                {
+                  "type": "text",
+                  "id": "f49c90f2-0c9b-472b-9af9-c1bf5ba0ff16",
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "required": false
+                },
+                {
+                  "type": "text",
+                  "id": "79d42b70-2e92-4826-b7f4-4e3122e80dee",
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "required": false
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "with paired as (\n  select m.trip_count,\n         single.precipitation_mm as single_rain,\n         local_site.precipitation_mm as local_rain\n  from mart.demand_hourly m\n  join dwh.dim_zone z on z.zone_id = m.pickup_zone_id\n  join analysis.zone_weather_site zs on zs.zone_id = m.pickup_zone_id\n  join analysis.weather_site_hour single on single.site='Manhattan' and single.weather_hour_utc=m.pickup_hour_utc\n  join analysis.weather_site_hour local_site on local_site.site=zs.site and local_site.weather_hour_utc=m.pickup_hour_utc\n  where true\n  [[and m.pickup_date_key >= {{start_date}}]]\n  [[and m.pickup_date_key <= {{end_date}}]]\n  [[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n  [[and m.pickup_zone_id::text = cast({{zone}} as text)]]\n  [[and m.service_id = {{service}}]]\n), classified as (\n  select 'Egy hely (Manhattan)' as modszer,\n         case when single_rain > 0 then 'Csapadékos' else 'Száraz' end as idojaras,\n         trip_count from paired\n  union all\n  select 'Öt hely (kerület szerint)' as modszer,\n         case when local_rain > 0 then 'Csapadékos' else 'Száraz' end as idojaras,\n         trip_count from paired\n)\nselect modszer, idojaras, count(*) as aktiv_zona_szolgaltatas_orak,\n       round(avg(trip_count)::numeric, 2) as atlag_fuvar_aktiv_zona_orankent\nfrom classified group by 1,2 order by 1,2\n"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "visualization_settings": {}
+      }
+    },
+    {
+      "row": 58,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 4,
+      "parameter_mappings": [],
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "text"
+        },
+        "text": "**Történeti másnapi előrejelzés – teszt (2025. június 17–30.)**  \nA modell június 16-ig tanult. A tesztnapokon az előző nap tényleges keresletét és megfigyelt időjárását ismertnek feltételezzük; a TLC nyilvános adatai késéssel jelennek meg. A teszt saját dátumszűrőket használ. A baseline az előző négy azonos hétköznap és óra fuvarszámának mediánja. A hibabontás a tesztszűrők szerint számol; a július 1-jei rangsor a teljes teszt győztesét használja."
+      },
+      "original_card_id": null
+    },
+    {
+      "row": 62,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 5,
+      "parameter_mappings": [],
+      "visualization_settings": {},
+      "original_card_id": 51,
+      "card": {
+        "name": "Előrejelzés – időrendi teszt és MAE",
+        "description": "A teljes tesztidőszakra számított átlagos abszolút hiba egy zóna–szolgáltatás–óra egységre. Az értékeket a dashboard szűrői nem módosítják.",
+        "display": "table",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "native": "select test_start as teszt_kezdete, test_end as teszt_vege,\n       trained_through as tanitas_utolso_napja,\n       evaluated_rows as ertekelt_zona_szolgaltatas_orak,\n       round(baseline_mae::numeric, 3) as baseline_mae,\n       round(model_mae::numeric, 3) as modell_mae\nfrom forecast.evaluation\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {}
+      }
+    },
+    {
+      "row": 67,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 9,
+      "parameter_mappings": [
+        {
+          "parameter_id": "borough",
+          "card_id": 52,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 52,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 52,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "test_start_date",
+          "card_id": 52,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "test_end_date",
+          "card_id": 52,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 52,
+      "card": {
+        "name": "Történeti teszt – tényleges és másnapra becsült kereslet",
+        "description": "2025. június 17–30.: minden tesztnap külön másnapi becslés; a modell június 16-ig tanult, és az előző napi tényleges kereslet elérhetőségét feltételezi.",
+        "display": "line",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "id": "56ea8cf0-d403-4f3c-b3ff-49eeb36af584",
+                  "name": "start_date",
+                  "required": false
+                },
+                {
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "id": "97a9e6f5-8294-4b76-b9b1-f88d439a8323",
+                  "name": "end_date",
+                  "required": false
+                },
+                {
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "id": "9b541ff1-e4d5-42ab-b679-55b9dee99c48",
+                  "name": "borough",
+                  "required": false
+                },
+                {
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "id": "7f20c7ae-e045-43c3-b3c1-c411185f1121",
+                  "name": "zone",
+                  "required": false
+                },
+                {
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "id": "976d4852-4504-402f-ba35-bc7b5672dbc0",
+                  "name": "service",
+                  "required": false
+                }
+              ],
+              "native": "select (f.forecast_date + f.hour * interval '1 hour') as helyi_ido,\n       sum(f.actual) as tenyleges, sum(f.baseline) as baseline, sum(f.model) as modell\nfrom forecast.demand_hourly f join dwh.dim_zone z on z.zone_id=f.zone_id\nwhere f.sample_type = 'test'\n[[and f.forecast_date >= {{start_date}}]]\n[[and f.forecast_date <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and f.zone_id::text = cast({{zone}} as text)]]\n[[and f.service_id = {{service}}]]\ngroup by 1 order by 1\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "helyi_ido"
+          ],
+          "graph.metrics": [
+            "tenyleges",
+            "baseline",
+            "modell"
+          ]
+        }
+      }
+    },
+    {
+      "row": 76,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 10,
+      "parameter_mappings": [
+        {
+          "parameter_id": "test_start_date",
+          "card_id": 55,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "test_end_date",
+          "card_id": 55,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "borough",
+          "card_id": 55,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 55,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 55,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 55,
+      "card": {
+        "name": "Előrejelzési hiba zónánként és szolgáltatásonként",
+        "description": "A szűrt tesztidőszak óráinak zónánként és taxitípusonként számolt MAE-je. A következő napi rangsor ettől függetlenül a teljes teszt összesített nyertesét használja.",
+        "display": "table",
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "name": "start_date",
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "id": "56ea8cf0-d403-4f3c-b3ff-49eeb36af584",
+                  "required": false
+                },
+                {
+                  "name": "end_date",
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "id": "97a9e6f5-8294-4b76-b9b1-f88d439a8323",
+                  "required": false
+                },
+                {
+                  "name": "borough",
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "id": "9b541ff1-e4d5-42ab-b679-55b9dee99c48",
+                  "required": false
+                },
+                {
+                  "name": "zone",
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "id": "7f20c7ae-e045-43c3-b3c1-c411185f1121",
+                  "required": false
+                },
+                {
+                  "name": "service",
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "id": "976d4852-4504-402f-ba35-bc7b5672dbc0",
+                  "required": false
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "select z.borough as kerulet, z.zone_name as zona, f.service_id as szolgaltatas,\n       round(avg(abs(f.actual-f.baseline))::numeric, 3) as baseline_mae,\n       round(avg(abs(f.actual-f.model))::numeric, 3) as modell_mae,\n       case when avg(abs(f.actual-f.baseline)) < avg(abs(f.actual-f.model)) then 'baseline'\n            when avg(abs(f.actual-f.model)) < avg(abs(f.actual-f.baseline)) then 'modell'\n            else 'azonos' end as jobb_modszer,\n       count(*) as ertekelt_orak,\n       round(avg(f.actual)::numeric, 2) as atlagos_tenyleges_fuvarszam,\n       f.zone_id as zona_azonosito\nfrom forecast.demand_hourly f join dwh.dim_zone z on z.zone_id = f.zone_id\nwhere f.sample_type = 'test'\n[[and f.forecast_date >= {{start_date}}]]\n[[and f.forecast_date <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and f.zone_id::text = cast({{zone}} as text)]]\n[[and f.service_id = {{service}}]]\ngroup by z.borough, z.zone_name, f.service_id, f.zone_id\norder by avg(f.actual) desc, f.zone_id, f.service_id\n"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "visualization_settings": {}
+      }
+    },
+    {
+      "row": 86,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 3,
+      "parameter_mappings": [],
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "text"
+        },
+        "text": "**2025. július 1. – becsült keresleti rangsor**  \nA modell június 30-ig tanult. A rangsor magas keresletű zóna–szolgáltatás–óra párokat mutat, nem a szükséges vagy hiányzó járművek számát. A fő és a teszt dátumszűrője nem módosítja."
+      },
+      "original_card_id": null
+    },
+    {
+      "row": 89,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 9,
+      "parameter_mappings": [
+        {
+          "parameter_id": "borough",
+          "card_id": 53,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "borough"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "zone",
+          "card_id": 53,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "service",
+          "card_id": 53,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "service"
+            ]
+          ]
+        }
+      ],
+      "visualization_settings": {},
+      "original_card_id": 53,
+      "card": {
+        "name": "Magas becsült kereslet – 2025. július 1.",
+        "description": "Történeti következő napi zóna–szolgáltatás–óra rangsor az összesített teszt-MAE alapján jobb módszerrel. Nem a szükséges vagy hiányzó járművek száma.",
+        "display": "table",
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "template-tags": [
+                {
+                  "display-name": "Kezdő nap",
+                  "type": "date",
+                  "id": "42f1d33c-8536-49c0-ab08-e091794a11ab",
+                  "name": "start_date",
+                  "required": false
+                },
+                {
+                  "display-name": "Utolsó nap",
+                  "type": "date",
+                  "id": "31299723-5f6d-42a0-b4ff-eb72cdc39925",
+                  "name": "end_date",
+                  "required": false
+                },
+                {
+                  "display-name": "Kerület",
+                  "type": "text",
+                  "id": "929ce05c-7745-4670-b0ec-f77383b153e2",
+                  "name": "borough",
+                  "required": false
+                },
+                {
+                  "display-name": "Zóna",
+                  "type": "text",
+                  "id": "b2eaa4f5-c5d2-4370-9c76-78ec4da7a539",
+                  "name": "zone",
+                  "required": false
+                },
+                {
+                  "display-name": "Szolgáltatás",
+                  "type": "text",
+                  "id": "57367661-b04f-4ff4-a5bc-4c10d310860d",
+                  "name": "service",
+                  "required": false
+                }
+              ],
+              "native": "select f.forecast_date as nap, f.hour as ora, z.borough as kerulet, z.zone_name as zona,\n       f.zone_id as zona_azonosito, f.service_id as szolgaltatas,\n       case when e.model_mae < e.baseline_mae then 'modell' else 'baseline' end as valasztott_modszer,\n       round((case when e.model_mae < e.baseline_mae then f.model else f.baseline end)::numeric, 1) as becsult_fuvarszam,\n       round(f.baseline::numeric, 1) as historikus_baseline,\n       round(f.model::numeric, 1) as modell_becsles\nfrom forecast.demand_hourly f join dwh.dim_zone z on z.zone_id=f.zone_id\ncross join forecast.evaluation e\nwhere f.sample_type = 'forecast'\n[[and f.forecast_date >= {{start_date}}]]\n[[and f.forecast_date <= {{end_date}}]]\n[[and lower(z.borough) = lower(btrim(cast({{borough}} as text)))]]\n[[and f.zone_id::text = cast({{zone}} as text)]]\n[[and f.service_id = {{service}}]]\norder by (case when e.model_mae < e.baseline_mae then f.model else f.baseline end) desc, f.zone_id, f.hour\nlimit 100\n"
+            }
+          ],
+          "database": 2
+        },
+        "visualization_settings": {}
+      }
+    }
+  ],
+  "map": {
+    "id": "taxi_zones",
+    "definition": {
+      "name": "NYC Taxi Zones",
+      "url": "https://raw.githubusercontent.com/chkp-fernandom/nyc-taxi-map/84960e337b8610dfe8ba39862cbe8cb0fcc4136d/data/zones.geojson",
+      "region_key": "OBJECTID",
+      "region_name": "zone",
+      "builtin": false
+    }
+  }
+}

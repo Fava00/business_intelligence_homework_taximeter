@@ -1,0 +1,17 @@
+name: taximeter
+version: 1.0.0
+config-version: 2
+profile: taximeter
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  taximeter:
+    staging:
+      +schema: staging
+      +materialized: view
+    warehouse:
+      +schema: dwh
+      +materialized: table
+    marts:
+      +schema: mart
+      +materialized: table
